@@ -11,9 +11,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/xiaomi/malachite/device.mk)
 
 # Inherit some common LineageOS stuff.
-$(call inherit-product, vendor/custom/config/common_full_phone.mk)
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-PRODUCT_NAME := shinkai_malachite
+PRODUCT_NAME := lineage_malachite
 PRODUCT_DEVICE := malachite
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := Redmi
@@ -31,10 +31,6 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 
 PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 
-# Shinkai
-SHINKAI_MAINTAINER := Zoro
-WITH_GMS := true
-
 # DEBUG-DEBUGGABLE: keep userdebug debuggable so adb works at boot
 ifneq ($(TARGET_BUILD_VARIANT),user)
 PRODUCT_NOT_DEBUGGABLE_IN_USERDEBUG := false
@@ -45,3 +41,16 @@ PRODUCT_SYSTEM_PROPERTIES += net.pixelos.version=seventeen
 PRODUCT_SYSTEM_PROPERTIES += \
     net.pixelos.build_type=UNOFFICIAL \
     ro.custom.version=17
+
+# AviumUI 
+AVIUM_MAINTAINER := KamiinarappCI
+AVIUM_SETTINGS_SOC_MODEL_NAME := Mediatek Dimensity 7300-Ultra
+AVIUM_SETTINGS_DEVICE_CODENAME := malachite
+WITH_GMS := false
+AVIUM_VERSION_APPEND_TIME_OF_DAY := false
+TARGET_INCLUDE_GOOGLEIME := true
+TARGET_GOOGLEIME_OVERRIDE_IME := false
+TARGET_FORCE_ENABLE_BLUR := true
+TARGET_FACE_UNLOCK_SUPPORTED := true
+TARGET_SCREEN_WIDTH := 1220
+TARGET_SCREEN_HEIGHT := 2712
